@@ -1,0 +1,16 @@
+﻿{% extends 'base.html' %}
+{% block title %}Inscription - EasyCountry{% endblock %}
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <p class="eyebrow">Compte vendeur ou client</p>
+        <h1>Creer un compte</h1>
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button primary" type="submit">Creer mon compte</button>
+        </form>
+        <p class="form-hint">Deja inscrit ? <a href="{% url 'core:login' %}">Se connecter</a></p>
+    </div>
+</section>
+{% endblock %}

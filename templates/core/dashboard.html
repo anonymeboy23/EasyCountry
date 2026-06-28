@@ -1,0 +1,53 @@
+﻿{% extends 'base.html' %}
+{% block title %}Mon espace - EasyCountry{% endblock %}
+{% block content %}
+<section class="page-head dashboard-head">
+    <div>
+        <p class="eyebrow">Espace vendeur</p>
+        <h1>Mon espace</h1>
+        <p>Gere tes annonces, ton profil et tes discussions.</p>
+    </div>
+    <div class="hero-actions compact-actions">
+        <a class="button secondary" href="{% url 'core:profile_edit' %}">Modifier profil</a>
+        <a class="button primary" href="{% url 'core:article_create' %}">Publier un article</a>
+    </div>
+</section>
+<section class="content-band dashboard-band">
+    <div class="section-heading split-heading">
+        <div>
+            <p class="eyebrow">Messages</p>
+            <h2>Conversations recentes</h2>
+        </div>
+        <a href="{% url 'core:inbox' %}">Boite de reception</a>
+    </div>
+    <div class="thread-list">
+        {% for conversation in conversations %}
+            <a class="thread-row" href="{% url 'core:conversation_detail' conversation.pk %}">
+                <strong>{{ conversation.article.title }}</strong>
+                <span>{{ conversation.buyer.username }} / {{ conversation.seller.username }}</span>
+            </a>
+        {% empty %}
+            <p class="empty-note">Aucune conversation pour le moment.</p>
+        {% endfor %}
+    </div>
+</section>
+<section class="listing-grid">
+    {% for article in articles %}
+        <article class="listing-card">
+            <div class="listing-media">{% if article.image %}<img src="{{ article.image.url }}" alt="{{ article.title }}">{% else %}{{ article.title|slice:':1' }}{% endif %}</div>
+            <div class="listing-body">
+                <p class="muted">{{ article.category|default:'Article' }} - {{ article.city|default:'Ville a preciser' }}</p>
+                <h2>{{ article.title }}</h2>
+                <p>{{ article.description|truncatewords:18 }}</p>
+                <strong>{{ article.price }} $</strong>
+                <div class="card-actions">
+                    <a href="{% url 'core:article_update' article.pk %}">Modifier</a>
+                    <a href="{% url 'core:article_delete' article.pk %}">Supprimer</a>
+                </div>
+            </div>
+        </article>
+    {% empty %}
+        <p class="empty-note">Tu n'as pas encore publie d'article.</p>
+    {% endfor %}
+</section>
+{% endblock %}

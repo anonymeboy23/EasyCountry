@@ -1,0 +1,38 @@
+﻿{% extends 'base.html' %}
+{% block title %}Pays - EasyCountry{% endblock %}
+{% block content %}
+<section class="page-head scenic-head country-head">
+    <p class="eyebrow">Guide touristique</p>
+    <h1>Pays a explorer</h1>
+    <p>Chaque fiche pays pourra reunir les villes, lieux a visiter, conseils de voyage, budgets, contacts utiles et services locaux.</p>
+</section>
+<section class="guide-options">
+    <article>
+        <strong>Villes importantes</strong>
+        <span>Capitales, quartiers, transports et zones utiles.</span>
+    </article>
+    <article>
+        <strong>Lieux a visiter</strong>
+        <span>Nature, culture, restaurants, hotels et activites.</span>
+    </article>
+    <article>
+        <strong>Conseils pratiques</strong>
+        <span>Budget, securite, documents, langues et contacts.</span>
+    </article>
+</section>
+<section class="listing-grid">
+    {% for country in countries %}
+        <article class="listing-card destination-card">
+            <div class="listing-media">{% if country.image %}<img src="{{ country.image.url }}" alt="{{ country.name }}">{% else %}{{ country.code|default:country.name|slice:':2' }}{% endif %}</div>
+            <div class="listing-body">
+                <p class="muted">Capitale : {{ country.capital|default:'a completer' }}</p>
+                <h2>{{ country.name }}</h2>
+                <p>{{ country.summary|default:'Description a completer depuis l administration.'|truncatewords:24 }}</p>
+                {% if country.travel_tip %}<p class="tip-line">{{ country.travel_tip|truncatewords:18 }}</p>{% endif %}
+            </div>
+        </article>
+    {% empty %}
+        <p class="empty-note">Aucun pays pour le moment.</p>
+    {% endfor %}
+</section>
+{% endblock %}

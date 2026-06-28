@@ -1,0 +1,16 @@
+﻿{% extends 'base.html' %}
+{% block title %}Connexion - EasyCountry{% endblock %}
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <p class="eyebrow">Bienvenue</p>
+        <h1>Connexion</h1>
+        <form method="post" class="stack-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button primary" type="submit">Se connecter</button>
+        </form>
+        <p class="form-hint">Pas encore de compte ? <a href="{% url 'core:register' %}">S'inscrire</a></p>
+    </div>
+</section>
+{% endblock %}

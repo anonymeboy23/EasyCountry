@@ -1,0 +1,38 @@
+﻿{% extends 'base.html' %}
+{% block title %}Services - EasyCountry{% endblock %}
+{% block content %}
+<section class="page-head scenic-head service-head">
+    <p class="eyebrow">Contacts utiles</p>
+    <h1>Services locaux</h1>
+    <p>Une place pour retrouver les professionnels, agences et prestataires utiles par pays et par ville.</p>
+</section>
+<section class="guide-options">
+    <article>
+        <strong>Voyage</strong>
+        <span>Agences, chauffeurs, hotels, guides et restaurants.</span>
+    </article>
+    <article>
+        <strong>Vie locale</strong>
+        <span>Reparateurs, coiffeurs, photographes, boutiques et artisans.</span>
+    </article>
+    <article>
+        <strong>Etudes</strong>
+        <span>Conseillers, logement, documents, inscription et orientation.</span>
+    </article>
+</section>
+<section class="listing-grid">
+    {% for service in services %}
+        <article class="listing-card service-card">
+            <div class="listing-media">S</div>
+            <div class="listing-body">
+                <p class="muted">{{ service.service_type }} - {{ service.city|default:'Ville a completer' }}</p>
+                <h2>{{ service.name }}</h2>
+                <p>{{ service.description|default:'Description a completer.'|truncatewords:22 }}</p>
+                {% if service.phone %}<p class="tip-line">Tel : {{ service.phone }}</p>{% endif %}
+            </div>
+        </article>
+    {% empty %}
+        <p class="empty-note">Aucun service pour le moment.</p>
+    {% endfor %}
+</section>
+{% endblock %}

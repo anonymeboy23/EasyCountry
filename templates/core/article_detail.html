@@ -1,0 +1,28 @@
+﻿{% extends 'base.html' %}
+{% block title %}{{ article.title }} - EasyCountry{% endblock %}
+{% block content %}
+<section class="detail-layout">
+    <div class="detail-media">
+        {% if article.image %}
+            <img src="{{ article.image.url }}" alt="{{ article.title }}">
+        {% else %}
+            <span>{{ article.title|slice:':1' }}</span>
+        {% endif %}
+    </div>
+    <article class="detail-copy">
+        <p class="eyebrow">{{ article.category|default:'Article' }}</p>
+        <h1>{{ article.title }}</h1>
+        <p class="price-line">{{ article.price }} $</p>
+        <p class="muted">Vendeur : <a href="{% url 'core:seller_profile' article.owner.username %}">{{ article.owner.username }}</a> - {{ article.city|default:'Ville a preciser' }}</p>
+        <p>{{ article.description }}</p>
+        <div class="hero-actions">
+            {% if user.is_authenticated and user != article.owner %}
+                <a class="button primary" href="{% url 'core:conversation_start' article.pk %}">Envoyer un message</a>
+            {% elif not user.is_authenticated %}
+                <a class="button primary" href="{% url 'core:login' %}">Se connecter pour contacter</a>
+            {% endif %}
+            <a class="button secondary" href="{% url 'core:marketplace' %}">Retour</a>
+        </div>
+    </article>
+</section>
+{% endblock %}

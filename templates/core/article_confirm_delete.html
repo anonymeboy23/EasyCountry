@@ -1,0 +1,16 @@
+﻿{% extends 'base.html' %}
+{% block title %}Supprimer - EasyCountry{% endblock %}
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <p class="eyebrow">Confirmation</p>
+        <h1>Supprimer l'article</h1>
+        <p>Tu vas supprimer "{{ article.title }}".</p>
+        <form method="post" class="confirm-actions">
+            {% csrf_token %}
+            <button class="button danger" type="submit">Supprimer</button>
+            <a class="button secondary" href="{% url 'core:dashboard' %}">Annuler</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

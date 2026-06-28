@@ -1,0 +1,33 @@
+﻿{% extends 'base.html' %}
+{% block title %}Marketplace - EasyCountry{% endblock %}
+{% block content %}
+<section class="page-head dashboard-head">
+    <div>
+        <p class="eyebrow">Articles</p>
+        <h1>Marketplace</h1>
+        <p>Les vendeurs inscrits proposent leurs articles directement aux clients.</p>
+    </div>
+    <a class="button primary" href="{% url 'core:article_create' %}">Publier un article</a>
+</section>
+<section class="search-bar">
+    <form method="get">
+        <input type="search" name="q" value="{{ query }}" placeholder="Rechercher un telephone, vetement, ordinateur...">
+        <button class="button secondary" type="submit">Rechercher</button>
+    </form>
+</section>
+<section class="listing-grid">
+    {% for article in articles %}
+        <article class="listing-card">
+            <a class="listing-media" href="{% url 'core:article_detail' article.pk %}">{% if article.image %}<img src="{{ article.image.url }}" alt="{{ article.title }}">{% else %}{{ article.title|slice:':1' }}{% endif %}</a>
+            <div class="listing-body">
+                <p class="muted">{{ article.category|default:'Article' }} - {{ article.city|default:'Ville a preciser' }}</p>
+                <h2><a href="{% url 'core:article_detail' article.pk %}">{{ article.title }}</a></h2>
+                <p>{{ article.description|truncatewords:20 }}</p>
+                <strong>{{ article.price }} $</strong>
+            </div>
+        </article>
+    {% empty %}
+        <p class="empty-note">Aucun article pour le moment. Ajoute les premiers articles dans ton espace vendeur.</p>
+    {% endfor %}
+</section>
+{% endblock %}

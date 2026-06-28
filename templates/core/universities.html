@@ -1,0 +1,38 @@
+﻿{% extends 'base.html' %}
+{% block title %}Universites - EasyCountry{% endblock %}
+{% block content %}
+<section class="page-head scenic-head study-head">
+    <p class="eyebrow">Etudes</p>
+    <h1>Universites</h1>
+    <p>Une rubrique pour comparer les universites, les villes, les filieres et les conditions d'admission avant de faire un choix.</p>
+</section>
+<section class="guide-options">
+    <article>
+        <strong>Comparer</strong>
+        <span>Filieres, ville, frais, reputation et informations utiles.</span>
+    </article>
+    <article>
+        <strong>Preparer</strong>
+        <span>Dossier, admission, dates importantes et contacts.</span>
+    </article>
+    <article>
+        <strong>S'orienter</strong>
+        <span>Choisir une ville, un domaine et un parcours coherent.</span>
+    </article>
+</section>
+<section class="listing-grid">
+    {% for university in universities %}
+        <article class="listing-card university-card">
+            <div class="listing-media">U</div>
+            <div class="listing-body">
+                <p class="muted">{{ university.country.name }} - {{ university.city|default:'Ville a completer' }}</p>
+                <h2>{{ university.name }}</h2>
+                <p>{{ university.programs|default:'Filieres a completer.' }}</p>
+                {% if university.website %}<a class="inline-link" href="{{ university.website }}">Site officiel</a>{% endif %}
+            </div>
+        </article>
+    {% empty %}
+        <p class="empty-note">Aucune universite pour le moment.</p>
+    {% endfor %}
+</section>
+{% endblock %}

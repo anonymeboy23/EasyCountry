@@ -1,0 +1,144 @@
+﻿{% extends 'base.html' %}
+{% block title %}EasyCountry - Accueil{% endblock %}
+{% block content %}
+<section class="cinema-intro" aria-label="Presentation EasyCountry">
+    <div class="intro-frame frame-one">
+        <span>Voyager</span>
+        <strong>Decouvrir les pays</strong>
+    </div>
+    <div class="intro-frame frame-two">
+        <span>Etudier</span>
+        <strong>Trouver une universite</strong>
+    </div>
+    <div class="intro-frame frame-three">
+        <span>Acheter</span>
+        <strong>Contacter des vendeurs</strong>
+    </div>
+    <div class="intro-logo">EasyCountry</div>
+</section>
+
+<section class="hero-shell welcome-hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Guide, marketplace et services</p>
+        <h1>EasyCountry</h1>
+        <p class="hero-text">Une plateforme pour preparer un voyage, comparer des universites, trouver des services fiables et acheter des articles proposes par des vendeurs inscrits.</p>
+        <div class="hero-actions">
+            <a class="button primary" href="{% url 'core:countries' %}">Explorer un pays</a>
+            <a class="button secondary" href="{% url 'core:marketplace' %}">Voir la marketplace</a>
+            {% if user.is_authenticated %}
+                <a class="button secondary" href="{% url 'core:article_create' %}">Publier</a>
+            {% else %}
+                <a class="button secondary" href="{% url 'core:register' %}">Devenir membre</a>
+            {% endif %}
+        </div>
+    </div>
+    <div class="travel-scene" aria-label="Apercu des rubriques EasyCountry">
+        <div class="sun-disc"></div>
+        <div class="scene-card scene-country">
+            <span>01</span>
+            <strong>Visites</strong>
+            <p>Capitales, villes, lieux a voir, conseils pratiques.</p>
+        </div>
+        <div class="scene-card scene-study">
+            <span>02</span>
+            <strong>Universites</strong>
+            <p>Filieres, admissions, villes et informations utiles.</p>
+        </div>
+        <div class="scene-card scene-market">
+            <span>03</span>
+            <strong>Articles</strong>
+            <p>Vendeurs inscrits, annonces, messages et profils.</p>
+        </div>
+    </div>
+</section>
+
+<section class="journey-strip">
+    <a href="{% url 'core:countries' %}">
+        <span>Guide touristique</span>
+        <strong>Visiter un pays</strong>
+    </a>
+    <a href="{% url 'core:universities' %}">
+        <span>Orientation</span>
+        <strong>Choisir une universite</strong>
+    </a>
+    <a href="{% url 'core:marketplace' %}">
+        <span>Marketplace</span>
+        <strong>Acheter et vendre</strong>
+    </a>
+    <a href="{% url 'core:services' %}">
+        <span>Contacts utiles</span>
+        <strong>Trouver un service</strong>
+    </a>
+</section>
+
+<section class="section-grid intro-grid richer-grid">
+    <a class="feature-tile" href="{% url 'core:marketplace' %}">
+        <span class="tile-icon">M</span>
+        <h2>Marketplace</h2>
+        <p>Les vendeurs publient eux-memes leurs articles. Ton equipe garde la moderation, les profils et les signalements.</p>
+    </a>
+    <a class="feature-tile" href="{% url 'core:countries' %}">
+        <span class="tile-icon">P</span>
+        <h2>Guide pays</h2>
+        <p>Des fiches pour comprendre un pays avant de voyager : villes, lieux, budget, conseils et services.</p>
+    </a>
+    <a class="feature-tile" href="{% url 'core:universities' %}">
+        <span class="tile-icon">U</span>
+        <h2>Universites</h2>
+        <p>Une base claire pour comparer les etablissements, filieres, villes et conditions d'admission.</p>
+    </a>
+    <a class="feature-tile" href="{% url 'core:services' %}">
+        <span class="tile-icon">S</span>
+        <h2>Services locaux</h2>
+        <p>Professionnels, agences, reparateurs, restaurants, chauffeurs et autres contacts utiles par ville.</p>
+    </a>
+</section>
+
+<section class="experience-band">
+    <div class="section-heading">
+        <p class="eyebrow">Experience</p>
+        <h2>Un accueil qui guide tout de suite le visiteur</h2>
+    </div>
+    <div class="experience-grid">
+        <article>
+            <span>Avant le voyage</span>
+            <h3>Comprendre le pays</h3>
+            <p>Informations essentielles, villes principales, points d'interet, conseils de securite et contacts utiles.</p>
+        </article>
+        <article>
+            <span>Avant les etudes</span>
+            <h3>Comparer les universites</h3>
+            <p>Frais, filieres, conditions d'admission, ville, liens officiels et recommandations.</p>
+        </article>
+        <article>
+            <span>Au quotidien</span>
+            <h3>Acheter, vendre, contacter</h3>
+            <p>Articles, profils vendeurs, messagerie interne et gestion simple depuis l'espace membre.</p>
+        </article>
+    </div>
+</section>
+
+<section class="content-band">
+    <div class="section-heading split-heading">
+        <div>
+            <p class="eyebrow">Articles recents</p>
+            <h2>Premieres annonces</h2>
+        </div>
+        <a href="{% url 'core:marketplace' %}">Tout voir</a>
+    </div>
+    <div class="listing-grid compact-grid">
+        {% for article in featured_articles %}
+            <article class="listing-card">
+                <a href="{% url 'core:article_detail' article.pk %}" class="listing-media">{% if article.image %}<img src="{{ article.image.url }}" alt="{{ article.title }}">{% else %}{{ article.title|slice:':1' }}{% endif %}</a>
+                <div class="listing-body">
+                    <p class="muted">{{ article.city|default:'Ville a preciser' }}</p>
+                    <h2><a href="{% url 'core:article_detail' article.pk %}">{{ article.title }}</a></h2>
+                    <strong>{{ article.price }} $</strong>
+                </div>
+            </article>
+        {% empty %}
+            <p class="empty-note">Ajoute les premiers articles depuis l'espace vendeur.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

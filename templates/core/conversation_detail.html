@@ -1,0 +1,30 @@
+﻿{% extends 'base.html' %}
+{% block title %}Discussion - EasyCountry{% endblock %}
+{% block content %}
+<section class="conversation-shell">
+    <header class="conversation-head">
+        <div>
+            <p class="eyebrow">Discussion</p>
+            <h1>{{ conversation.article.title }}</h1>
+            <p class="muted">{{ conversation.buyer.username }} / {{ conversation.seller.username }}</p>
+        </div>
+        <a class="button secondary" href="{% url 'core:article_detail' conversation.article.pk %}">Voir l'article</a>
+    </header>
+    <div class="message-list">
+        {% for message in conversation.messages.all %}
+            <article class="chat-bubble {% if message.sender == user %}mine{% endif %}">
+                <strong>{{ message.sender.username }}</strong>
+                <p>{{ message.body }}</p>
+                <span>{{ message.created_at|date:'d/m/Y H:i' }}</span>
+            </article>
+        {% empty %}
+            <p class="empty-note">Aucun message. Lance la discussion.</p>
+        {% endfor %}
+    </div>
+    <form method="post" class="stack-form message-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button primary" type="submit">Envoyer</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+﻿{% extends 'base.html' %}
+{% block title %}Messages - EasyCountry{% endblock %}
+{% block content %}
+<section class="page-head">
+    <p class="eyebrow">Messagerie</p>
+    <h1>Messages</h1>
+    <p>Retrouve les discussions avec les vendeurs et acheteurs.</p>
+</section>
+<section class="thread-list page-list">
+    {% for conversation in conversations %}
+        <a class="thread-row" href="{% url 'core:conversation_detail' conversation.pk %}">
+            <strong>{{ conversation.article.title }}</strong>
+            <span>{% if conversation.buyer == user %}Avec {{ conversation.seller.username }}{% else %}Avec {{ conversation.buyer.username }}{% endif %}</span>
+        </a>
+    {% empty %}
+        <p class="empty-note">Aucune conversation pour le moment.</p>
+    {% endfor %}
+</section>
+{% endblock %}

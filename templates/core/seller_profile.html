@@ -1,0 +1,26 @@
+﻿{% extends 'base.html' %}
+{% block title %}{{ profile.user.username }} - EasyCountry{% endblock %}
+{% block content %}
+<section class="seller-hero">
+    <div class="seller-avatar">{% if profile.avatar %}<img src="{{ profile.avatar.url }}" alt="{{ profile.user.username }}">{% else %}{{ profile.user.username|slice:':1' }}{% endif %}</div>
+    <div>
+        <p class="eyebrow">Profil vendeur</p>
+        <h1>{{ profile.user.username }}</h1>
+        <p>{{ profile.bio|default:'Ce vendeur n a pas encore ajoute de presentation.' }}</p>
+        <p class="muted">{{ profile.city|default:'Ville a completer' }}{% if profile.country %} - {{ profile.country.name }}{% endif %}</p>
+    </div>
+</section>
+<section class="listing-grid">
+    {% for article in articles %}
+        <article class="listing-card">
+            <a class="listing-media" href="{% url 'core:article_detail' article.pk %}">{% if article.image %}<img src="{{ article.image.url }}" alt="{{ article.title }}">{% else %}{{ article.title|slice:':1' }}{% endif %}</a>
+            <div class="listing-body">
+                <h2><a href="{% url 'core:article_detail' article.pk %}">{{ article.title }}</a></h2>
+                <strong>{{ article.price }} $</strong>
+            </div>
+        </article>
+    {% empty %}
+        <p class="empty-note">Ce vendeur n'a pas encore d'article disponible.</p>
+    {% endfor %}
+</section>
+{% endblock %}
